@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obligatorio - Programación 1</title>
+    <meta name="description"
+        content="Obligatorio que, por un lado, permite a los clientes de una productora musical realizar reservas a conciertos/eventos y, por el otro, permite a los administradores administrarlos.">
+    <link rel="icon" src="favicon.ico">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Bienvenidos a mi sitio web de conciertos — Obligatorio de P1</h1>
+        <img src="img/logo-ort.jpg">
+        <hr>
+        <br>
+    </header>
+
+    <main>
+        <section id="seccionInicioSesion">
+            <div>
+                <h2>INICIAR SESIÓN</h2>
+                <form id="formInicio">
+                    <label for="usuario">Nombre de usuario:</label>
+                    <input type="text" id="usuarioLogin" name="usuario" required><br><br>
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="passwordLogin" name="password" required><br><br>
+                    <input type="button" id="btnIniciarSesion" value="Iniciar sesión">
+                </form>
+                <br>
+            </div>
+            <div>
+                <h2>REGISTRO DE USUARIO</h2>
+                <form id="formRegistro">
+                    <label for="nombreCliente">Nombre:</label>
+                    <input type="text" id="nombreCliente" required><br><br>
+                    <label for="apellidoCliente">Apellido:</label>
+                    <input type="text" id="apellidoCliente" required><br><br>
+                    <label for="nombreUsuario">Nombre de usuario:</label>
+                    <input type="text" id="nombreUsuarioCliente" required><br><br>
+                    <label for="passCliente">Contraseña:</label>
+                    <input type="password" id="passCliente" required><br><br>
+                    <input type="button" id="btnRegistro" value="Registrar"> <br> <br>
+                </form>
+                <p id="rRegistro"></p>
+            </div>
+        </section>
+        <section id="sectionInicioAdmin">
+            <div>
+                <h2 id="tituloSectionAdmin">Administrador/a</h2>
+                <input type="button" value="Logout" id="btnLogoutAdmin">
+                <form id="formConciertos">
+                    <h2>Agregar Concierto</h2>
+                    <label for="nombreConcierto">Nombre del concierto</label> <br>
+                    <input type="text" id="nombreConcierto" required> <br> <br>
+                    <label for="nombreArtista">Artista</label> <br>
+                    <input type="text" id="nombreArtista" required> <br> <br>
+                    <label for="precioEntradas">Precio de entradas</label> <br>
+                    <input type="number" id="precioEntradas" required> <br> <br>
+                    <label for="descrConciertos">Descripción</label> <br>
+                    <input type="text" id="descrConciertos" required> <br> <br>
+                    <label for="comboImgConcierto">Imágen</label> <br>
+                    <select id="comboImgConcierto">
+                        <option value="img/img1.jpg">The Eras Tour</option>
+                        <option value="img/img2.jpg">Music of the Spheres</option>
+                        <option value="img/img3.jpg">Houdini Live</option>
+                        <option value="img/img4.jpg">Love On Tour</option>
+                        <option value="img/img5.jpg">Positions Tour</option>
+                        <option value="img/img6.jpg">G-Dragon 2025 World Tour</option>
+                    </select>
+                    <br>
+                    <br>
+                    <img src="img/img1.jpg" alt="Foto" id="fotoConcierto">
+                    <br>
+                    <br>
+                    <label for="cuposConcierto">Cupos disponibles</label> <br>
+                    <input type="number" id="cuposConcierto" required> <br> <br>
+                    <input type="checkbox" id="ofertaConcierto">
+                    <label for="ofertaConcierto" required>OFERTA</label> <br> <br>
+                    <button type="button" id="btnCrearConcierto">Agregar</button>
+                </form>
+            </div>
+            <div>
+                <h2>Listado de conciertos</h2>
+                <table border="1px">
+                    <thead>
+                        <th>Foto</th>
+                        <th>Concierto</th>
+                        <th>Artista</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                        <th>Oferta</th>
+                        <th>Cupos disponibles</th>
+                    </thead>
+                    <tbody id="tablaConciertosAdmin">
+
+                    </tbody>
+                </table>
+                <hr>
+            </div>
+            <div>
+                <h3>Modificar cantidad de cupos</h3>
+                <form id="formComboCupos">
+                    <label for="modificarCuposConcierto">Seleccione un concierto e ingrese un valor</label>
+                    <select id="modificarCuposConcierto">
+                    </select>
+                    <input type="number" id="nuevoValorCupos" required>
+                    <input type="button" value="Modificar" id="btnModificarCupos">
+                </form>
+                <br>
+                <hr>
+            </div>
+            <div class="catalogo-container">
+                <h4>Informe de Ganancias</h4>
+                <p>Total recaudado por todas las reservas aprobadas: <strong id="rBalance"></strong></p>
+                <table border="1px">
+                    <thead>
+                        <tr>
+                            <th>Nombre del Concierto</th>
+                            <th>Cantidad de Entradas Vendidas</th>
+                            <th>Monto Total Generado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaBalanceReservas">
+
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <br>
+            <div class="catalogo-container">
+                <h4>Gestión de Reservas</h4>
+                <h5>Reservas Pendientes</h5>
+                <table border="1px">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Concierto</th>
+                            <th>Cantidad de Entradas</th>
+                            <th>Monto Total</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPendientes">
+
+                    </tbody>
+                </table>
+                <h5>Reservas Aprobadas</h5>
+                <table border="1px">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Concierto</th>
+                            <th>Cantidad de Entradas</th>
+                            <th>Monto Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaAprobadas">
+
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <h5>Reservas Canceladas</h5>
+                <table border="1px">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Concierto</th>
+                            <th>Cantidad de Entradas</th>
+                            <th>Monto Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaCanceladas">
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="sectionInicioCliente">
+            <div>
+                <h2 id="tituloSectionCliente">SECCION DEL CLIENTE</h2>
+                <input type="button" value="Logout" id="btnLogoutCliente">
+            </div>
+            <div>
+                <h3>Catálogo de conciertos disponibles</h3>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Artista</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Oferta</th>
+                            <th>Imagen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaDeConciertos">
+
+                    </tbody>
+                </table>
+                <br>
+                <hr>
+            </div>
+            <div>
+                <h3>Catálogo de conciertos en oferta</h3>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Artista</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Oferta</th>
+                            <th>Imagen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaConciertosOferta">
+
+                    </tbody>
+                </table>
+                <br>
+                <hr>
+            </div>
+            <div>
+                <h3>Reservar entradas</h3>
+                <form id="formReservarEntradas">
+                    <label for="reservarEntradas">Seleccione un concierto</label>
+                    <select id="reservarEntradas">
+
+                    </select>
+                    <input type="number" placeholder="Ingrese una cantidad" id="cantidadReservarEntradas" required>
+                    <input type="button" value="Solicitar reserva" id="btnReservarEntradas">
+                </form>
+                <br>
+                <hr>
+                <h3>Cancelar reservas</h3>
+                <form id="formCancelarReservas">
+                    <label for="cancelarReservas">Seleccione un concierto</label>
+                    <select id="cancelarReservas">
+
+                    </select>
+                    <input type="button" value="Cancelar" id="btnCancelarReservas">
+                </form>
+                <hr>
+                <br>
+            </div>
+            <div>
+                <h3>Historial de reservas</h3>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Nombre del concierto</th>
+                            <th>Cantidad de entradas solicitadas</th>
+                            <th>Monto total de la reserva</th>
+                            <th>Imagen</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historial">
+
+                    </tbody>
+                </table>
+                <br>
+                <p id="phistorial"></p>
+            </div>
+        </section>
+        <script src="js/clases.js"></script>
+        <script src="js/script.js"></script>
+    </main>
+
+    <footer>
+        <br>
+        <br>
+        <hr>
+        <p>Sitio web creado por Cinthia Morales usando HTML y JavaScript ©.</p>
+        <p>Foto ilustrativa de concierto de Tylor Swift de <a
+                href="https://unsplash.com/es/@lovesquish?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Jessica
+                Christian</a> en <a
+                href="https://unsplash.com/es/fotos/un-grupo-de-personas-sosteniendo-sus-manos-en-forma-de-corazon-oluQgTg3WzQ?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>.
+        </p>
+        <p>Foto ilustrativa de concierto de Coldplay de <a
+                href="https://unsplash.com/es/@makeitcount?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">
+                Jisu Han</a> en <a
+                href="https://unsplash.com/es/fotos/gente-de-pie-frente-al-escenario-festejando-durante-la-noche-3KhYGXbLUto?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>.
+        </p>
+        <p>Foto ilustrativa de concierto de Dua Lipa de <a
+                href="https://unsplash.com/es/@adityachinchure?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Aditya
+                Chinchure</a> en <a
+                href="https://unsplash.com/es/fotos/group-of-people-in-front-of-stage-ZhQCZjr9fHo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>.
+        </p>
+        <p>Foto ilustrativa de concierto de Harry Styles <a
+                href="https://unsplash.com/es/@actionvance?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">ActionVance</a>
+            en <a
+                href="https://unsplash.com/es/fotos/multitud-frente-al-escenario-iluminado-eXVd7gDPO9A?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>.
+        </p>
+        <p>Foto ilustrativa de concierto de Ariana Grande de <a
+                href="https://unsplash.com/es/@shmabbss?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Abigail
+                Lynn</a> en <a
+                href="https://unsplash.com/es/fotos/multitud-de-personas-en-el-concierto-rdmJc2Os4EM?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>.
+        </p>
+        <p>Foto ilustrativa de concierto de G-Dragon de <a
+                href="https://unsplash.com/es/@themirraz?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Yuya
+                Hata</a> en <a
+                href="https://unsplash.com/es/fotos/grupo-de-personas-caminando-dentro-del-edificio-clzpNXOibcg?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>.
+        </p>
+        <p>La imágen del logo de la universidad es propiedad de la universidad y fue extraída de <a
+                href="https://www.sau.org.uy/charlas-informativas-ort/">Sociedad de Arquitectos del Uruguay</a>.</p>
+    </footer>
+
+</body>
+
+</html>

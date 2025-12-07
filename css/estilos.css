@@ -1,0 +1,11 @@
+#seccionInicio, #sectionInicioAdmin, #sectionInicioCliente{
+  display: none;
+};
+
+table, th, td{
+  border: 1px solid black;
+}
+
+img {
+  width: 85px;
+}
